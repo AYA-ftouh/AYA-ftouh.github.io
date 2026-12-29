@@ -1,1 +1,244 @@
-DOCTYPE html> حتى </html>.
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>A Little Universe for Hadil</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{
+
+ margin:0;min-height:100vh;
+
+ background:radial-gradient(ellipse at top,#26304b,#090d18 70%);
+
+ color:#f8edcf;font-family:Georgia,serif;
+
+ display:flex;align-items:center;justify-content:center;
+
+ text-align:center;padding:25px;overflow-x:hidden
+
+}
+
+.card{
+
+ width:100%;max-width:460px;padding:38px 23px;
+
+ border:1px solid #b99b61;border-radius:22px;
+
+ background:rgba(12,17,30,.82);
+
+ box-shadow:0 0 45px #b99b6122
+
+}
+
+h1{font-size:38px;letter-spacing:7px;font-weight:normal}
+
+h2{font-size:25px;font-weight:normal;color:#e7c98e}
+
+p{font-size:17px;line-height:1.8;color:#ddd6c5}
+
+button{
+
+ background:#c5a66b;color:#111827;border:0;
+
+ padding:13px 20px;border-radius:25px;
+
+ font-size:15px;margin:9px;cursor:pointer
+
+}
+
+button:hover{background:#ead5a5}
+
+.small{font-size:13px;color:#a9a9b5}
+
+.star{color:#e9d39b;position:fixed;pointer-events:none}
+
+.hidden{display:none}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<section id="start">
+
+<div style="font-size:35px">☾ ✦</div>
+
+<h1>HADIL</h1>
+
+<p>A little universe was waiting for you.</p>
+
+<button onclick="show('one')">Open your little surprise</button>
+
+<p class="small">A journey made just for you</p>
+
+</section>
+
+<section id="one" class="hidden">
+
+<div style="font-size:30px">✧</div>
+
+<h2>Chapter One</h2>
+
+<p>Imagine you found a quiet place under a sky full of stars.</p>
+
+<p>What would you choose?</p>
+
+<button onclick="choose('A quiet night, filled with stars.')">A quiet night</button>
+
+<button onclick="choose('A beautiful moonlit sky.')">A moonlit sky</button>
+
+<p id="choice" class="small"></p>
+
+<button onclick="show('two')">Continue →</button>
+
+</section>
+
+<section id="two" class="hidden">
+
+<h2>Chapter Two</h2>
+
+<p>Here is a little riddle for you:</p>
+
+<p><em>I have a face but no eyes. I tell you something without speaking. What am I?</em></p>
+
+<button onclick="answer(false)">A mirror</button>
+
+<button onclick="answer(true)">A clock</button>
+
+<p id="result"></p>
+
+<button id="next" class="hidden" onclick="show('three')">Continue →</button>
+
+</section>
+
+<section id="three" class="hidden">
+
+<h2>Chapter Three</h2>
+
+<p>Three little doors are waiting. Choose one.</p>
+
+<button onclick="door(1)">✧ Door One</button>
+
+<button onclick="door(2)">☾ Door Two</button>
+
+<button onclick="door(3)">☆ Door Three</button>
+
+<p id="doorResult"></p>
+
+<button id="finalButton" class="hidden" onclick="show('end')">One last thing →</button>
+
+</section>
+
+<section id="end" class="hidden">
+
+<div style="font-size:36px">☾ ✦ ☆</div>
+
+<h2>For You, Hadil</h2>
+
+<p>
+
+Some people make ordinary moments feel special.
+
+And some distances cannot change the beauty of a thought.
+
+</p>
+
+<p>
+
+May this new year bring you peaceful nights,
+
+beautiful surprises, and countless reasons to smile.
+
+</p>
+
+<p>And whenever you look at the stars, remember that this little universe was made for you.</p>
+
+<div style="font-size:25px">✧</div>
+
+<p class="small">A little surprise, made with care.</p>
+
+</section>
+
+</div>
+
+<script>
+
+function show(id){
+
+ document.querySelectorAll('section').forEach(s=>s.classList.add('hidden'));
+
+ document.getElementById(id).classList.remove('hidden');
+
+}
+
+function choose(value){
+
+ document.getElementById('choice').textContent=value;
+
+}
+
+function answer(correct){
+
+ document.getElementById('result').textContent=
+
+ correct?'Correct! You found the answer. ✨':'Not quite. Try again.';
+
+ if(correct)document.getElementById('next').classList.remove('hidden');
+
+}
+
+function door(n){
+
+ const messages={
+
+  1:'A little light for your journey. ✨',
+
+  2:'A quiet wish for a beautiful year. ☾',
+
+  3:'A reminder that you deserve lovely moments. ☆'
+
+ };
+
+ document.getElementById('doorResult').textContent=messages[n];
+
+ document.getElementById('finalButton').classList.remove('hidden');
+
+}
+
+for(let i=0;i<35;i++){
+
+ const s=document.createElement('span');
+
+ s.className='star';
+
+ s.textContent='✦';
+
+ s.style.left=Math.random()*100+'%';
+
+ s.style.top=Math.random()*100+'%';
+
+ s.style.opacity=Math.random()*.7+.2;
+
+ document.body.appendChild(s);
+
+}
+
+</script>
+
+</body>
+
+</html>
