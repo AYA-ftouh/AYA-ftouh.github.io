@@ -1,7 +1,6 @@
-
 <!DOCTYPE html>
 
-<html lang="en">
+<html lang="ar" dir="rtl">
 
 <head>
 
@@ -9,7 +8,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>A Little Universe for Hadil</title>
+<title>HADIL 💗</title>
 
 <style>
 
@@ -17,53 +16,107 @@
 
 body{
 
- margin:0;min-height:100vh;
+  margin:0;
 
- background:radial-gradient(ellipse at top,#26304b,#090d18 70%);
+  min-height:100vh;
 
- color:#f8edcf;font-family:Georgia,serif;
+  font-family:Arial,sans-serif;
 
- display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#fce4ec,#f8bbd0,#fce4ec);
 
- text-align:center;padding:25px;overflow-x:hidden
+  color:#71394f;
 
-}
+  display:flex;
 
-.card{
+  justify-content:center;
 
- width:100%;max-width:460px;padding:38px 23px;
+  align-items:center;
 
- border:1px solid #b99b61;border-radius:22px;
+  padding:20px;
 
- background:rgba(12,17,30,.82);
-
- box-shadow:0 0 45px #b99b6122
+  text-align:center;
 
 }
 
-h1{font-size:38px;letter-spacing:7px;font-weight:normal}
+.container{
 
-h2{font-size:25px;font-weight:normal;color:#e7c98e}
+  background:rgba(255,255,255,.78);
 
-p{font-size:17px;line-height:1.8;color:#ddd6c5}
+  width:100%;
+
+  max-width:480px;
+
+  padding:30px 22px;
+
+  border-radius:25px;
+
+  box-shadow:0 8px 30px #b56b8750;
+
+}
+
+h1{font-size:38px;letter-spacing:5px;margin:10px}
+
+h2{font-size:22px}
+
+p{line-height:2;font-size:17px}
+
+input{
+
+  width:100%;
+
+  padding:14px;
+
+  border:1px solid #e8a9bf;
+
+  border-radius:12px;
+
+  font-size:18px;
+
+  text-align:center;
+
+  margin:15px 0;
+
+  background:white;
+
+}
 
 button{
 
- background:#c5a66b;color:#111827;border:0;
+  border:0;
 
- padding:13px 20px;border-radius:25px;
+  border-radius:14px;
 
- font-size:15px;margin:9px;cursor:pointer
+  background:#d96c96;
+
+  color:white;
+
+  padding:13px 20px;
+
+  font-size:17px;
+
+  cursor:pointer;
+
+  margin:7px;
 
 }
 
-button:hover{background:#ead5a5}
+.option{
 
-.small{font-size:13px;color:#a9a9b5}
+  display:block;
 
-.star{color:#e9d39b;position:fixed;pointer-events:none}
+  width:100%;
+
+  background:#f4c5d5;
+
+  color:#71394f;
+
+}
 
 .hidden{display:none}
+
+#result{font-size:18px;line-height:2;margin:20px 0}
+
+.heart{font-size:35px}
 
 </style>
 
@@ -71,238 +124,63 @@ button:hover{background:#ead5a5}
 
 <body>
 
-<div class="card">
+<div class="container">
 
-<section id="start">
+  <section id="start">
 
-<div style="font-size:35px">☾ ✦</div>
+    <div class="heart">🔒💗</div>
 
-<h1>HADIL</h1>
+    <h1>HADIL</h1>
 
-<p>A little universe was waiting for you.</p>
+    <p>كاين سر صغير مخبّي ليك…</p>
 
-<button onclick="show('one')">Open your little surprise</button>
+    <p>هاد المفاجأة غير ليك، ولكن خاصك تحلي القفل الأول.</p>
 
-<p class="small">A journey made just for you</p>
+    <input id="date" type="text" placeholder="اكتبي الرمز هنا">
 
-</section>
+    <button onclick="unlock()">افتحي المفاجأة</button>
 
-<section id="one" class="hidden">
+    <p id="hint"></p>
 
-<div style="font-size:30px">✧</div>
+  </section>
 
-<h2>Chapter One</h2>
+  <section id="game" class="hidden">
 
-<p>Imagine you found a quiet place under a sky full of stars.</p>
+    <div class="heart">🌙💗</div>
 
-<p>What would you choose?</p>
+    <h2 id="number"></h2>
 
-<button onclick="choose('A quiet night, filled with stars.')">A quiet night</button>
+    <p id="question"></p>
 
-<button onclick="choose('A beautiful moonlit sky.')">A moonlit sky</button>
+    <div id="options"></div>
 
-<p id="choice" class="small"></p>
+    <p id="result"></p>
 
-<button onclick="show('two')">Continue →</button>
+  </section>
 
-</section>
+  <section id="ending" class="hidden">
 
-<section id="two" class="hidden">
+    <div class="heart">💗🌙</div>
 
-<h2>Chapter Two</h2>
+    <h1>HADIL</h1>
 
-<p>Here is a little riddle for you:</p>
+    <p>
 
-<p><em>I have a face but no eyes. I tell you something without speaking. What am I?</em></p>
+      وصلتي للنهاية…<br>
 
-<button onclick="answer(false)">A mirror</button>
+      ولكن بعض الحكايات ما عندهاش نهاية،<br>
 
-<button onclick="answer(true)">A clock</button>
+      كتبقى ذكرياتها حاضرة مهما طال البُعد.
 
-<p id="result"></p>
+    </p>
 
-<button id="next" class="hidden" onclick="show('three')">Continue →</button>
+    <p>هاد الرحلة الصغيرة كانت غير ليك.</p>
 
-</section>
-
-<section id="three" class="hidden">
-
-<h2>Chapter Three</h2>
-
-<p>Three little doors are waiting. Choose one.</p>
-
-<button onclick="door(1)">✧ Door One</button>
-
-<button onclick="door(2)">☾ Door Two</button>
-
-<button onclick="door(3)">☆ Door Three</button>
-
-<p id="doorResult"></p>
-
-<button id="finalButton" class="hidden" onclick="show('end')">One last thing →</button>
-
-</section>
-
-<section id="end" class="hidden">
-
-<div style="font-size:36px">☾ ✦ ☆</div>
-
-<h2>For You, Hadil</h2>
-
-<p>
-
-Some people make ordinary moments feel special.
-
-And some distances cannot change the beauty of a thought.
-
-</p>
-
-<p>
-
-May this new year bring you peaceful nights,
-
-beautiful surprises, and countless reasons to smile.
-
-</p>
-
-<p>And whenever you look at the stars, remember that this little universe was made for you.</p>
-
-<div style="font-size:25px">✧</div>
-
-<p class="small">A little surprise, made with care.</p>
-
-</section>
+  </section>
 
 </div>
 
 <script>
-
-function show(id){
-
- document.querySelectorAll('section').forEach(s=>s.classList.add('hidden'));
-
- document.getElementById(id).classList.remove('hidden');
-
-}
-
-function choose(value){
-
- document.getElementById('choice').textContent=value;
-
-}
-
-function answer(correct){
-
- document.getElementById('result').textContent=
-
- correct?'Correct! You found the answer. ✨':'Not quite. Try again.';
-
- if(correct)document.getElementById('next').classList.remove('hidden');
-
-}
-
-function door(n){
-
- const messages={
-
-  1:'A little light for your journey. ✨',
-
-  2:'A quiet wish for a beautiful year. ☾',
-
-  3:'A reminder that you deserve lovely moments. ☆'
-
- };
-
- document.getElementById('doorResult').textContent=messages[n];
-
- document.getElementById('finalButton').classList.remove('hidden');
-
-}
-
-for(let i=0;i<35;i++){
-
- const s=document.createElement('span');
-
- s.className='star';
-
- s.textContent='✦';
-
- s.style.left=Math.random()*100+'%';
-
- s.style.top=Math.random()*100+'%';
-
- s.style.opacity=Math.random()*.7+.2;
-
- document.body.appendChild(s);
-
-}
-
-</script>
-script>
-
-document.body.innerHTML = `
-
-<style>
-
-*{box-sizing:border-box}
-
-body{margin:0;background:linear-gradient(145deg,#ffe0eb,#f8b9d0,#e9c7df);font-family:Arial,sans-serif;color:#713d58;text-align:center;min-height:100vh}
-
-main{max-width:520px;margin:auto;padding:35px 20px}
-
-.card{background:#fff8fcdd;border:1px solid #fff;border-radius:25px;padding:28px 20px;box-shadow:0 8px 30px #a65c7b25;margin-top:35px}
-
-h1{font-size:27px}
-
-p{line-height:1.9}
-
-input{padding:13px;border:1px solid #d99ab5;border-radius:12px;font-size:18px;text-align:center;width:150px}
-
-button{background:#c65e8b;color:white;border:0;padding:13px 24px;border-radius:13px;font-size:16px;margin:8px;cursor:pointer}
-
-.option{display:block;width:100%;background:#f7dce8;color:#713d58}
-
-.hidden{display:none}
-
-#music{margin-top:20px}
-
-</style>
-
-<main>
-
-<section id="start" class="card">
-
-<div style="font-size:55px">🔒💗</div>
-
-<h1>كاين سر صغير مخبّي ليك…</h1>
-
-<p>هاد المفاجأة غير ليك، ولكن خاصك تحلي القفل الأول.</p>
-
-<input id="date" placeholder="نهار/شهر" maxlength="5">
-
-<br><button onclick="unlock()">افتحي المفاجأة</button>
-
-<p id="hint"></p>
-
-</section>
-
-<section id="game" class="card hidden">
-
-<div style="font-size:35px">🌙</div>
-
-<p id="number"></p>
-
-<h2 id="question"></h2>
-
-<div id="options"></div>
-
-<p id="result"></p>
-
-<div id="music"></div>
-
-</section>
-
-</main>`;
 
 const riddles = [
 
@@ -310,7 +188,9 @@ const riddles = [
 
 q:"كلما زادت المسافة بيننا كبر، وإذا التقت العيون يهدأ قليلاً، ومع ذلك يظل هو الدليل على أن القلب حي... ما هو؟",
 
-a:["الشوق","الحنين","الأمل","الذكريات"],correct:1
+a:["الشوق","الحنين","الأمل","الذكريات"],
+
+correct:1
 
 },
 
@@ -318,7 +198,9 @@ a:["الشوق","الحنين","الأمل","الذكريات"],correct:1
 
 q:'يُقال إنه "عدو اللقاء"، لكنه عند العشاق يُظهر معدن الحب الحقيقي... ما هو؟',
 
-a:["الانتظار","الصمت","البُعد","النسيان"],correct:2
+a:["الانتظار","الصمت","البُعد","النسيان"],
+
+correct:2
 
 },
 
@@ -326,7 +208,9 @@ a:["الانتظار","الصمت","البُعد","النسيان"],correct:2
 
 q:"لستُ لوناً فيُرى، ولا نغماً فيُسمع، ولا هندسةً فيُقاس تناسقُها؛ ومع ذلك أُربكُ العينَ حتى تظنّ أنها رأت «نسبةً» لا وجود لها في الطبيعة. أُفقِدُ الوصفَ لغته إذا اقتربتُ منه، وأُعطيه شعراً إذا ابتعدتُ عنه، وأُخيفُ مَن يملكني أكثرَ ممّن يشتهيني، لأنني أُعلّمُ الناظرَ كيف يكرهُ «الكمال» في كل شيءٍ سواها... فما أنا؟",
 
-a:["الجمال","الخيال","الكمال","السحر"],special:true
+a:["الجمال","الخيال","الكمال","السحر"],
+
+special:true
 
 },
 
@@ -334,7 +218,9 @@ a:["الجمال","الخيال","الكمال","السحر"],special:true
 
 q:"أكبرُ كلما أعطيتَهُ، وأصغرُ كلما حاولتَ أن تملكَهُ.",
 
-a:["الحب","الوفاء","الصبر","الثقة"],correct:1
+a:["الحب","الوفاء","الصبر","الثقة"],
+
+correct:1
 
 },
 
@@ -342,7 +228,9 @@ a:["الحب","الوفاء","الصبر","الثقة"],correct:1
 
 q:"صاحبه. أعيشُ في المسافةِ بين «أخافُ أن أقول» و«لم أعد أستطيعُ أن أُخفي»، أُشبهُ قفلاً صُنعَ من الصمتِ لا يفتحُه إلا حرفانِ أو كلمةٌ واحدة، وإذا خرجتُ من فمِ صاحبِها لا أعودُ أبداً؛ بل أُغيّرُ ترتيبَ الأيامِ، وأجعلُ «الانتظار» له معنى، و«الغياب» له وجه... فما أنا؟",
 
-a:["الاعتراف","الحنين","الحب","الوعد"],correct:2
+a:["الاعتراف","الحنين","الحب","الوعد"],
+
+correct:2
 
 }
 
@@ -352,109 +240,114 @@ let current=0;
 
 function unlock(){
 
- if(document.getElementById("date").value.trim()==="28/10"){
+  if(document.getElementById("date").value.trim()==="28/10"){
 
-  document.getElementById("start").classList.add("hidden");
+    document.getElementById("start").classList.add("hidden");
 
-  document.getElementById("game").classList.remove("hidden");
+    document.getElementById("game").classList.remove("hidden");
 
-  document.getElementById("music").innerHTML=
 
-  '<iframe width="100%" height="160" src="https://www.youtube.com/embed/w-uqBnmQiYA?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
 
-  showRiddle();
+    showRiddle();
 
- }else{
+  }else{
 
-  document.getElementById("hint").textContent="الجواب مخبّي فنهار مميز بيناتنا… رجعي بذاكرتك للبداية.";
+    document.getElementById("hint").textContent=
 
- }
+    "الجواب مخبّي فنهار مميز بيناتنا… رجعي بذاكرتك للبداية.";
+
+  }
 
 }
 
 function showRiddle(){
 
- let r=riddles[current];
+  const r=riddles[current];
 
- document.getElementById("number").textContent="اللغز "+(current+1)+" من 5";
+  document.getElementById("number").textContent=
 
- document.getElementById("question").textContent=r.q;
+  "اللغز "+(current+1)+" من 5";
 
- document.getElementById("result").textContent="";
+  document.getElementById("question").textContent=r.q;
 
- let area=document.getElementById("options");
+  document.getElementById("result").textContent="";
 
- area.innerHTML="";
+  const area=document.getElementById("options");
 
- r.a.forEach((answer,i)=>{
+  area.innerHTML="";
 
-  let b=document.createElement("button");
+  r.a.forEach((answer,i)=>{
 
-  b.className="option";
+    const b=document.createElement("button");
 
-  b.textContent=answer;
+    b.className="option";
 
-  b.onclick=()=>choose(i);
+    b.textContent=answer;
 
-  area.appendChild(b);
+    b.onclick=()=>choose(i);
 
- });
+    area.appendChild(b);
+
+  });
 
 }
 
 function choose(i){
 
- let r=riddles[current];
+  const r=riddles[current];
 
- let result=document.getElementById("result");
+  const result=document.getElementById("result");
 
- let area=document.getElementById("options");
+  const area=document.getElementById("options");
 
- if(r.special){
+  if(r.special){
 
-  result.textContent="كلهم كانوا أجوبة غالطة بسك نتي هي الجواب. مكانش مكان كلمة توصفك لأن الجمال الحقيقي ما كيتقاسش، كيتحس. ملي كنشوفك، أي وصف آخر كيبقى ناقص قدامك. 🥺💋";
+    result.textContent=
 
- }else if(i!==r.correct){
+    "كلهم كانوا أجوبة غالطة بسك نتي هي الجواب. مكانش مكان كلمة توصفك لأن الجمال الحقيقي ما كيتقاسش، كيتحس. ملي كنشوفك، أي وصف آخر كيبقى ناقص قدامك. 🥺💋";
 
-  result.textContent="حاولي مرة أخرى.";
+  }else if(i!==r.correct){
 
-  return;
+    result.textContent="حاولي مرة أخرى.";
 
- }else{
+    return;
 
-  result.textContent="جواب صحيح.";
+  }else{
 
- }
-
- area.innerHTML="";
-
- let next=document.createElement("button");
-
- next.textContent=current===4?"نهاية الرحلة":"كمّلي المفاجأة";
-
- next.onclick=()=>{
-
-  if(current<4){current++;showRiddle();}
-
-  else{
-
-   document.getElementById("number").textContent="وصلتي للنهاية 💗";
-
-   document.getElementById("question").textContent="باقي المفاجأة الأخيرة...";
-
-   document.getElementById("result").textContent=" ";
-
-   area.innerHTML="";
+    result.textContent="جواب صحيح.";
 
   }
 
- };
+  area.innerHTML="";
 
- area.appendChild(next);
+  const next=document.createElement("button");
+
+  next.textContent=current===4?"نهاية الرحلة":"كمّلي المفاجأة";
+
+  next.onclick=()=>{
+
+    if(current<4){
+
+      current++;
+
+      showRiddle();
+
+    }else{
+
+      document.getElementById("game").classList.add("hidden");
+
+      document.getElementById("ending").classList.remove("hidden");
+
+    }
+
+  };
+
+  area.appendChild(next);
 
 }
 
 </script>
+
 </body>
 
 </html>
