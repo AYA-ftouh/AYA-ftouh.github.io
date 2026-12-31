@@ -251,11 +251,18 @@ function unlock(){
     document.getElementById("start").classList.add("hidden");
 
     document.getElementById("game").classList.remove("hidden");
-document.getElementById("song").src="https://www.youtube.com/embed/w-uqBnmQiYA";
-  }
-}
+
     showRiddle();
 
+  }else{
+
+    document.getElementById("hint").textContent=
+
+    "الجواب مخبّي فنهار مميز بيناتنا… رجعي بذاكرتك للبداية.";
+
+  }
+
+}
   }else{
 
     document.getElementById("hint").textContent=
